@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Birthday Surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="petals"></div>
+<button id="mute" aria-label="Mute or unmute music" title="Music">♪</button>
+
+<!-- 1 GIFT -->
+<section class="scene" data-scene="gift">
+  <p class="eyebrow">Something is waiting for you</p>
+  <h1 class="script" id="giftTitle">A Birthday Surprise</h1>
+  <div class="gift" id="gift"><div class="lid"><i></i></div><div class="box"><i></i></div></div>
+  <button class="btn" id="openGift">Open your surprise</button>
+</section>
+
+<!-- 2 PASSWORD -->
+<section class="scene" data-scene="lock">
+  <div class="polaroid small"><span class="tape"></span><img id="lockPhoto" alt="Memory"></div>
+  <h2 class="script">Enter Your Secret Code</h2>
+  <p class="sub" id="hint"></p>
+  <div class="dots" id="dots"></div>
+  <p class="msg" id="lockMsg" aria-live="polite">&nbsp;</p>
+  <div class="pad" id="pad"></div>
+</section>
+
+<!-- 3 CAKE -->
+<section class="scene" data-scene="cake">
+  <h2 class="script">It's Your Surprise!</h2>
+  <p class="sub" id="cakeSub"></p>
+  <div id="cakeCanvas"></div>
+  <p class="wish" id="wish">&nbsp;</p>
+  <div class="row">
+    <button class="btn" id="blow">Blow with my mic</button>
+    <button class="btn ghost" id="blowTap">Tap to blow instead</button>
+    <button class="btn ghost hide" id="cut">Cut the cake</button>
+    <button class="btn hide" id="cakeNext">Continue</button>
+  </div>
+</section>
+
+<!-- 4 CAMERA -->
+<section class="scene" data-scene="camera">
+  <h2 class="script">Capture a Moment Just for You</h2>
+  <p class="sub">Tap the camera to reveal a special memory</p>
+  <div class="cam-stage">
+    <div class="photo-out" id="photoOut"><img id="camPhoto" alt=""><p id="camCap"></p></div>
+    <button class="camera" id="camera" aria-label="Take a photo"><b class="top"></b><b class="lens"></b><b class="flash" id="flash"></b><b class="tip">Tap me!</b></button>
+  </div>
+  <button class="btn hide" id="camNext">Continue</button>
+</section>
+
+<!-- 5 BALLOONS -->
+<section class="scene" data-scene="balloons">
+  <h2 class="script">Pop the Balloons!</h2>
+  <p class="sub">Pop every balloon to reveal a message</p>
+  <div class="sky" id="sky"></div>
+  <p class="sub" id="balloonCount"></p>
+  <button class="btn hide" id="balNext">Continue</button>
+</section>
+
+<!-- 6 GALLERY -->
+<section class="scene" data-scene="gallery">
+  <h2 class="script">Our Memories</h2>
+  <p class="sub">Tap a photo to bring it forward</p>
+  <div class="wall" id="wall"></div>
+  <button class="btn" id="galNext">Continue</button>
+</section>
+
+<!-- 7 LETTER -->
+<section class="scene" data-scene="letter">
+  <h2 class="script">A Little Letter For You</h2>
+  <p class="sub" id="envHint">Tap the envelope to open it</p>
+  <div class="env" id="env"><div class="paper"><p id="letterText"></p></div><div class="front"></div><div class="flap"></div><div class="seal">♥</div></div>
+  <button class="btn hide" id="letNext">Continue</button>
+</section>
+
+<!-- 8 QUIZ -->
+<section class="scene" data-scene="quiz">
+  <h2 class="script">How Well Do You Know Me?</h2>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<!-- 9 GAME -->
+<section class="scene" data-scene="game">
+  <h2 class="script">Flip and Match</h2>
+  <div class="stats"><span id="moves">0 moves</span><span id="pairs">0 / 6 pairs</span></div>
+  <div class="grid" id="grid"></div>
+  <p class="msg" id="gameMsg">&nbsp;</p>
+  <div class="row"><button class="btn ghost" id="restart">Restart</button><button class="btn hide" id="gameNext">Reveal the surprise</button></div>
+</section>
+
+<!-- 10 FINALE -->
+<section class="scene" data-scene="finale">
+  <div class="collage" id="collage"></div>
+  <h1 class="script big" id="finTitle">Happy Birthday!</h1>
+  <p class="final-msg" id="finMsg"></p>
+  <button class="btn ghost" id="replay">Watch again</button>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
